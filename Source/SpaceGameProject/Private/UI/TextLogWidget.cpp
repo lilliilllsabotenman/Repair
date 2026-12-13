@@ -6,8 +6,8 @@
 #include "Components/CanvasPanelSlot.h"
 #include "Components/ScrollBox.h"
 #include "Components/TextBlock.h"
-#include "TextFileParser.h"
-#include "LineDirectiveParser.h"
+#include "UI_Effects/TextFileParser.h"
+#include "UI_Effects/LineDirectiveParser.h"
 #include "SpaceGameProject.h"
 #include "Engine/Engine.h"
 
@@ -29,6 +29,9 @@ TSharedRef<SWidget> UTextLogWidget::RebuildWidget()
 
 void UTextLogWidget::DoAnimation(const FOnAnimationFinished& OnFinished)
 {
+	// 再生中に再度呼ばれるとPendingLinesに同じ行が追記されて重複表示になるため無視する
+	if (GetWorld()->GetTimerManager().IsTimerActive(LineRevealTimerHandle)) return;
+
 	PendingFinishedCallback = OnFinished;
 
 	const TArray<FString> RawLines = TextFileParser::ParseLines(LogFilePath.FilePath);

@@ -5,7 +5,7 @@
 #include "CoreMinimal.h"
 #include "Blueprint/UserWidget.h"
 #include "UObject/SoftObjectPath.h"
-#include "AnimationWidget.h"
+#include "UI/AnimationWidget.h"
 #include "TextLogWidget.generated.h"
 
 class UScrollBox;

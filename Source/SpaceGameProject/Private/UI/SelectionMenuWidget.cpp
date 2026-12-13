@@ -6,8 +6,8 @@
 #include "Components/CanvasPanelSlot.h"
 #include "Components/VerticalBox.h"
 #include "Components/TextBlock.h"
-#include "TextFileParser.h"
-#include "LineDirectiveParser.h"
+#include "UI_Effects/TextFileParser.h"
+#include "UI_Effects/LineDirectiveParser.h"
 #include "SpaceGameProject.h"
 #include "Kismet/GameplayStatics.h"
 

@@ -5,7 +5,7 @@
 #include "CoreMinimal.h"
 #include "Blueprint/UserWidget.h"
 #include "UObject/SoftObjectPath.h"
-#include "CLIInputReceiver.h"
+#include "UI_Effects/CLIInputReceiver.h"
 #include "SelectionMenuWidget.generated.h"
 
 class UVerticalBox;

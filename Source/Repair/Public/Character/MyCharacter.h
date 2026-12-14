@@ -12,6 +12,8 @@
 class UInputMappingContext;
 class UInputAction;
 class UObjectTracker;
+class ULocalOffsetSpringArmComponent;
+class UPlayerCameraComponent;
 
 DECLARE_MULTICAST_DELEGATE_OneParam(FOnCharacterLanded, const FHitResult&);
 DECLARE_MULTICAST_DELEGATE_TwoParams(FOnCharacterHit, const FHitResult&, const FVector&);
@@ -57,6 +59,12 @@ protected:
 
 
 //=============Camera=============
+
+	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Camera")
+	ULocalOffsetSpringArmComponent* SpringArm = nullptr;
+
+	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Camera")
+	UPlayerCameraComponent* Camera = nullptr;
 
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Movement")
 	FVector RectPlayerLocation = FVector::ZeroVector;

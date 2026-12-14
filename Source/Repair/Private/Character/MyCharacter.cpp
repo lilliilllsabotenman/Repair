@@ -5,6 +5,8 @@
 #include "EnhancedInputSubsystems.h"
 
 #include "Character/MyMovementComponent.h"
+#include "Character/LocalOffsetSpringArmComponent.h"
+#include "Character/PlayerCameraComponent.h"
 
 #include "GameFramework/PlayerController.h"
 
@@ -17,6 +19,16 @@
 AMyCharacter::AMyCharacter(const FObjectInitializer& ObjectInitializer)
 	: Super(ObjectInitializer.SetDefaultSubobjectClass<UMyMovementComponent>(ACharacter::CharacterMovementComponentName))
 {
+	// 三人称カメラ
+	SpringArm = CreateDefaultSubobject<ULocalOffsetSpringArmComponent>(TEXT("SpringArm"));
+	SpringArm->SetupAttachment(RootComponent);
+	SpringArm->TargetArmLength = 300.f;
+	SpringArm->bUsePawnControlRotation = true;
+
+	Camera = CreateDefaultSubobject<UPlayerCameraComponent>(TEXT("Camera"));
+	Camera->SetupAttachment(SpringArm);
+	Camera->bUsePawnControlRotation = false;
+
 	bUseControllerRotationYaw = false;
 	bUseControllerRotationPitch = false;
 	bUseControllerRotationRoll = false;

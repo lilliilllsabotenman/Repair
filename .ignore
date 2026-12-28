@@ -1,4 +1,4 @@
-/.claude
+/.git
 /.vs
 /.vscode
 /Backup
@@ -6,5 +6,7 @@
 /Backup2
 /BuildData
 /Content
+/DerivedDataCache
+/Docs
 /Intermediate
 /Saved

@@ -184,7 +184,7 @@ public:
 
 private:
 
-	void TrySwing();
+	void TrySwing(float deltaTime);
 
 	// 未フック中、Hook可能かどうかをCanRope状態に反映する(Rope/AntiGravity中は上書きしない)
 	void UpdateCanRopeState();

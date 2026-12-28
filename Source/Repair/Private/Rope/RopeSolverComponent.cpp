@@ -69,7 +69,7 @@ void URopeSolverComponent::TickComponent(float DeltaTime, ELevelTick TickType, F
 {
     Super::TickComponent(DeltaTime, TickType, ThisTickFunction);
     
-    TrySwing();
+    TrySwing(DeltaTime);
 
     if (!bIsHooked)
     {
@@ -324,19 +324,19 @@ void URopeSolverComponent::UpdateCanRopeState()
     }
 }
 
-void URopeSolverComponent::TrySwing()
+void URopeSolverComponent::TrySwing(float deltaTime)
 {
     FVector Velocity = Cast<AMyCharacter>(GetOwner()) -> GetCharacterMovement() -> Velocity;
 
     if(bIsHooked)
     {
-        _SpeedCache -= Velocity.Size() / MaxSpeed + _SpeedCache / 50;
+        _SpeedCache -= Velocity.Size() / MaxSpeed + _SpeedCache / 50 * deltaTime;
         SpeedCache = _SpeedCache;
     }
 
     else
     {
-        _SpeedCache -= 0 + _SpeedCache / 20;
+        _SpeedCache -= 0 + _SpeedCache / 20 * deltaTime;
         SpeedCache = _SpeedCache;
     }
 }
